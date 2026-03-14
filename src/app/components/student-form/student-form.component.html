@@ -1,0 +1,107 @@
+<div class="bg-white p-6 rounded-xl shadow">
+
+  <h2 class="text-lg font-bold mb-4">
+    Register Student
+  </h2>
+
+  <!-- Notification -->
+  <div
+    *ngIf="notification"
+    class="mb-4 p-3 rounded text-white"
+    [ngClass]="{
+      'bg-red-500': type === 'error',
+      'bg-green-500': type === 'success'
+    }"
+  >
+    {{ notification }}
+  </div>
+
+  <form
+    #studentForm="ngForm"
+    (ngSubmit)="submitForm(studentForm)"
+    class="space-y-4"
+  >
+
+    <!-- Name -->
+    <div>
+      <label class="block text-sm font-medium">
+        Name
+      </label>
+
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="student.name"
+        required
+        #name="ngModel"
+        class="w-full border p-2 rounded"
+      />
+
+      <p
+        *ngIf="name.invalid && name.touched"
+        class="text-red-500 text-xs"
+      >
+        Name is required
+      </p>
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label class="block text-sm font-medium">
+        Email
+      </label>
+
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="student.email"
+        required
+        email
+        #email="ngModel"
+        class="w-full border p-2 rounded"
+      />
+
+      <p
+        *ngIf="email.invalid && email.touched"
+        class="text-red-500 text-xs"
+      >
+        ⚠️ Please enter a valid email (example@email.com)
+      </p>
+    </div>
+
+    <!-- Course -->
+    <div>
+      <label class="block text-sm font-medium">
+        Course
+      </label>
+
+      <select
+        name="course"
+        [(ngModel)]="student.course"
+        required
+        #course="ngModel"
+        class="w-full border p-2 rounded"
+      >
+        <option value="">Select Course</option>
+        <option>Information Technology</option>
+        <option>Computer Science</option>
+        <option>Information Systems</option>
+      </select>
+
+      <p
+        *ngIf="course.invalid && course.touched"
+        class="text-red-500 text-xs"
+      >
+        Please select a course
+      </p>
+    </div>
+
+    <button
+      class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700"
+    >
+      Register Student
+    </button>
+
+  </form>
+
+</div>

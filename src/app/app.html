@@ -1,0 +1,28 @@
+<div class="min-h-screen bg-gradient-to-br from-indigo-50 to-gray-100">
+
+  <!-- Header -->
+  <app-header></app-header>
+
+  <div class="max-w-6xl mx-auto p-6 grid md:grid-cols-2 gap-6">
+
+    <!-- Login Form -->
+    <div class="bg-white p-6 rounded-xl shadow">
+      <app-login></app-login>
+    </div>
+
+    <!-- Student Registration Form -->
+    <div class="bg-white p-6 rounded-xl shadow">
+      <app-student-form (studentAdded)="addStudent($event)"></app-student-form>
+    </div>
+
+  </div>
+
+  <!-- Student List -->
+  <div class="max-w-6xl mx-auto p-6 mt-8">
+    <app-student-list
+      [students]="students"
+      (deleteStudent)="deleteStudent($event)">
+    </app-student-list>
+  </div>
+
+</div>
